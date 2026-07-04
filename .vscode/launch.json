@@ -1,0 +1,19 @@
+
+
+alphabet = "abcdefghijklmnopqrstuvwxyz"
+shift = int(input("What is the shift value?"))
+if shift <= 0 or shift >= 26:
+  while True:
+    print("Please try again, the shift number can only be a positive integer that is less than 26")
+    shift = input("What is the shift value?")
+    if isinstance(shift, int) == True:
+      ciphertext = input("Please enter the encrypted text")
+      newalpha = alphabet[shift:] + alphabet()[:shift]
+      decryption_table = alphabet.maketrans(alphabet, newalpha)
+      new_text = ciphertext.translate(decryption_table)
+      print(f"Here is your translated text: '{new_text}'")
+ciphertext = input("Please enter the encrypted text")
+newalpha = alphabet[shift:] + alphabet[:shift]
+decryption_table = alphabet.maketrans(alphabet, newalpha)
+new_text = ciphertext.translate(decryption_table)
+print(f"Here is your translated text: '{new_text}'")
